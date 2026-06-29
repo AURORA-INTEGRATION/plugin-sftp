@@ -1,0 +1,16 @@
+kind: python_service
+id: common.connectors.sftp.delete
+name: SFTP — Delete
+description: Delete a remote file.
+script: connectors/sftp/operations/delete/delete.py
+input:
+  sftp_alias: { type: string, required: true, description: SFTP connector instance alias. }
+  remote_path: { type: string, required: true, description: Path to delete. }
+output:
+  remote_path: { type: string }
+  ok: { type: boolean }
+ui:
+  mode: form
+  operation: delete
+  fields:
+    - { name: remote_path, label: Remote path, type: text, required: true }

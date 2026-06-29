@@ -1,0 +1,15 @@
+kind: python_service
+id: common.connectors.sftp.listFiles
+name: SFTP — List files
+description: List directory entries.
+script: connectors/sftp/operations/listFiles/listFiles.py
+input:
+  sftp_alias: { type: string, required: true, description: SFTP connector instance alias. }
+  path: { type: string, required: false, default: ".", description: Directory path. }
+output:
+  files: { type: any, description: Array of entries with name, size, mtime, is_dir. }
+ui:
+  mode: form
+  operation: listFiles
+  fields:
+    - { name: path, label: Path, type: text }

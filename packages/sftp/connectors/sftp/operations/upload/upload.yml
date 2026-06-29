@@ -1,0 +1,19 @@
+kind: python_service
+id: common.connectors.sftp.upload
+name: SFTP — Upload
+description: Upload content (string or bytes) to a remote path.
+script: connectors/sftp/operations/upload/upload.py
+input:
+  sftp_alias: { type: string, required: true, description: SFTP connector instance alias. }
+  remote_path: { type: string, required: true, description: Destination path on the server. }
+  content: { type: any, required: true, description: File content (string or bytes). }
+output:
+  remote_path: { type: string }
+  bytes: { type: integer }
+  ok: { type: boolean }
+ui:
+  mode: form
+  operation: upload
+  fields:
+    - { name: remote_path, label: Remote path, type: text, required: true }
+    - { name: content, label: Content, type: code }

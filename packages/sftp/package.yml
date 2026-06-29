@@ -1,0 +1,6 @@
+name: sftp
+version: 1.0.0
+description: SFTP file transfer over SSH — upload, download, list, delete (paramiko).
+hidden: true
+dependencies:
+  - paramiko

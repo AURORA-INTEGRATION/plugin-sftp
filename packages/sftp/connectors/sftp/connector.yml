@@ -1,0 +1,49 @@
+kind: connector
+id: common.connectors.sftp
+type: sftp
+name: SFTP
+description: SFTP file transfer over SSH — upload, download, list, delete (paramiko).
+icon: FolderInput
+fields:
+  host:
+    type: string
+    required: true
+    description: SFTP host.
+    placeholder: "sftp.example.com"
+  port:
+    type: integer
+    required: false
+    default: 22
+    description: SSH port.
+  username:
+    type: string
+    required: true
+    description: Username.
+  password:
+    type: string
+    required: false
+    secret: true
+    description: Password (or use a private key).
+  private_key:
+    type: string
+    required: false
+    secret: true
+    multiline: true
+    description: Private key (PEM) for key auth.
+  private_key_passphrase:
+    type: string
+    required: false
+    secret: true
+    description: Passphrase for the private key.
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/sftp/client.py
+operations:
+  - common.connectors.sftp.upload
+  - common.connectors.sftp.download
+  - common.connectors.sftp.listFiles
+  - common.connectors.sftp.delete
+ui:
+  color: "#2b5797"
+  group: Storage
+  menu: SFTP

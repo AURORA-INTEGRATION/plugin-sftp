@@ -1,0 +1,16 @@
+kind: python_service
+id: common.connectors.sftp.download
+name: SFTP — Download
+description: Download a remote file. Returns body bytes.
+script: connectors/sftp/operations/download/download.py
+input:
+  sftp_alias: { type: string, required: true, description: SFTP connector instance alias. }
+  remote_path: { type: string, required: true, description: Path on the server. }
+output:
+  body: { type: any, description: File bytes. }
+  size: { type: integer }
+ui:
+  mode: form
+  operation: download
+  fields:
+    - { name: remote_path, label: Remote path, type: text, required: true }
